@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-30 12:02 UTC",
+  "generated_at": "2026-12-01 04:53 UTC",
   "latest": {
     "week_ending": "2026-11-27",
-    "predicted": -41.862664257791614,
-    "predicted_wn3": -41.862664257791614,
+    "predicted": -41.85500503900739,
+    "predicted_wn3": -41.85500503900739,
     "consensus": null,
     "actual": null,
     "source": null,
@@ -195,8 +195,8 @@
     },
     {
       "week_ending": "2026-11-27",
-      "predicted": -41.862664257791614,
-      "predicted_wn3": -41.862664257791614,
+      "predicted": -41.85500503900739,
+      "predicted_wn3": -41.85500503900739,
       "consensus": null,
       "actual": null,
       "source": null,
