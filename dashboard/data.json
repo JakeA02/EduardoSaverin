@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-02 10:07 UTC",
+  "generated_at": "2026-12-03 10:30 UTC",
   "latest": {
     "week_ending": "2026-11-27",
     "predicted": -41.85500503900739,
     "predicted_wn3": -41.85500503900739,
-    "consensus": null,
+    "consensus": -23.0,
     "actual": null,
-    "source": null,
+    "source": "tradingeconomics",
     "model_version": "baseline-ols-v0.2-calibrated",
     "nwp_source": "cpc-ndfd",
-    "model_minus_consensus": null
+    "model_minus_consensus": -18.855005039007388
   },
   "next_week": {
     "week_ending": "2026-12-04",
@@ -197,9 +197,9 @@
       "week_ending": "2026-11-27",
       "predicted": -41.85500503900739,
       "predicted_wn3": -41.85500503900739,
-      "consensus": null,
+      "consensus": -23.0,
       "actual": null,
-      "source": null,
+      "source": "tradingeconomics",
       "model_version": "baseline-ols-v0.2-calibrated",
       "nwp_source": "cpc-ndfd"
     },
@@ -214,18 +214,23 @@
       "nwp_source": "weathernext3"
     }
   ],
-  "n_consensus_weeks": 16,
+  "n_consensus_weeks": 17,
   "n_predictions": 15,
   "paper": {
     "strategy": "surprise-qg-v0.1",
     "n_settled": 16,
-    "n_open": 0,
+    "n_open": 1,
     "n_skipped": 0,
     "cumulative_pnl_usd": 552.5,
     "win_rate": 0.4375,
     "reasoning_hit_rate": 0.5,
     "consecutive_losses": 1,
-    "latest_open": null,
+    "latest_open": {
+      "week_ending": "2026-11-27",
+      "side": "long",
+      "n_contracts": 2,
+      "predicted_surprise": -18.855005039007388
+    },
     "trades": [
       {
         "week_ending": "2026-08-07",
@@ -449,6 +454,20 @@
         "pnl_usd": -820.0,
         "reasoning_ok": false,
         "note": "standard short 1 QG on +9.8 Bcf predicted surprise; reasoning failed (lucky P&L possible)",
+        "source": "live"
+      },
+      {
+        "week_ending": "2026-11-27",
+        "status": "open",
+        "side": "long",
+        "n_contracts": 2,
+        "predicted_surprise": -18.855005039007388,
+        "actual_surprise": null,
+        "entry_price": null,
+        "exit_price": null,
+        "pnl_usd": null,
+        "reasoning_ok": null,
+        "note": "large long 2 QG on -18.9 Bcf predicted surprise",
         "source": "live"
       }
     ]
