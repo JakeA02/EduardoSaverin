@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-03 10:30 UTC",
+  "generated_at": "2026-12-03 14:26 UTC",
   "latest": {
     "week_ending": "2026-11-27",
-    "predicted": -41.85500503900739,
-    "predicted_wn3": -41.85500503900739,
+    "predicted": -41.8550050390074,
+    "predicted_wn3": -41.8550050390074,
     "consensus": -23.0,
     "actual": null,
     "source": "tradingeconomics",
     "model_version": "baseline-ols-v0.2-calibrated",
     "nwp_source": "cpc-ndfd",
-    "model_minus_consensus": -18.855005039007388
+    "model_minus_consensus": -18.855005039007402
   },
   "next_week": {
     "week_ending": "2026-12-04",
@@ -195,8 +195,8 @@
     },
     {
       "week_ending": "2026-11-27",
-      "predicted": -41.85500503900739,
-      "predicted_wn3": -41.85500503900739,
+      "predicted": -41.8550050390074,
+      "predicted_wn3": -41.8550050390074,
       "consensus": -23.0,
       "actual": null,
       "source": "tradingeconomics",
@@ -229,7 +229,7 @@
       "week_ending": "2026-11-27",
       "side": "long",
       "n_contracts": 2,
-      "predicted_surprise": -18.855005039007388
+      "predicted_surprise": -18.8550050390074
     },
     "trades": [
       {
@@ -461,7 +461,7 @@
         "status": "open",
         "side": "long",
         "n_contracts": 2,
-        "predicted_surprise": -18.855005039007388,
+        "predicted_surprise": -18.8550050390074,
         "actual_surprise": null,
         "entry_price": null,
         "exit_price": null,
