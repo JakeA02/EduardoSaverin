@@ -1,0 +1,64 @@
+{
+  "updated_at": "2026-12-04 14:18 UTC",
+  "broker": "kalshi",
+  "venue": "kalshi-demo",
+  "is_demo": true,
+  "connected": true,
+  "series": "KXNATGASW",
+  "ws_url": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+  "error": null,
+  "cash": 1009.9542,
+  "balance_dollars": 1009.9542,
+  "account_name": "Kalshi demo",
+  "intended": {
+    "week_ending": "2026-12-04",
+    "entry_start": "2026-12-09T00:00:00-05:00",
+    "release_at": "2026-12-10T10:30:00-05:00",
+    "in_window": false,
+    "predicted": 3.700290728964465,
+    "consensus": null,
+    "side": "flat",
+    "n_contracts": 0,
+    "signed_qty": 0,
+    "reason": "before Wednesday entry window for 2026-12-04",
+    "standing_down": false
+  },
+  "position": null,
+  "working_orders": [],
+  "recent_orders": [
+    {
+      "ts": "2026-12-04 14:17 UTC",
+      "week_ending": "2026-12-04",
+      "action": "skip",
+      "side": "flat",
+      "quantity": "0",
+      "ticker": "",
+      "event_ticker": "",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "true",
+      "note": "before Wednesday entry window for 2026-12-04"
+    },
+    {
+      "ts": "2026-11-17 16:09 UTC",
+      "week_ending": "2026-11-13",
+      "action": "skip",
+      "side": "flat",
+      "quantity": "0",
+      "ticker": "KXNATGASW-26NOV2017-T3.499",
+      "event_ticker": "KXNATGASW-26NOV2017",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "true",
+      "note": "before Wednesday entry window for 2026-11-13"
+    }
+  ],
+  "market": {
+    "ticker": "KXNATGASW-26DEC0417-T3.999",
+    "event_ticker": "KXNATGASW-26DEC0417",
+    "title": "Will the natural gas close price be above 3.999 USD/MMBtu on December 04, 2026 at 5:00 PM EST?",
+    "yes_bid": null,
+    "yes_ask": null,
+    "floor_strike": 3.999
+  }
+}

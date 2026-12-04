@@ -380,6 +380,219 @@ def benchmark_cmd(
     console.print(report.gate_reason)
 
 
+kalshi_app = typer.Typer(help="Kalshi demo weekly NG (KXNATGASW Yes/No)")
+app.add_typer(kalshi_app, name="kalshi")
+
+
+@kalshi_app.command("status")
+def kalshi_status_cmd() -> None:
+    """Show intended storage signal vs last Kalshi demo snapshot (does not place orders)."""
+    from natgas.ibkr.intended import intended_position
+    from natgas.kalshi_ng.ledger import dashboard_payload
+
+    intended = intended_position()
+    snap = dashboard_payload()
+    table = Table(title="Kalshi demo · KXNATGASW")
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Demo", "yes" if snap.get("is_demo") else "NO")
+    table.add_row("API", "connected" if snap.get("connected") else "disconnected")
+    table.add_row("Updated", str(snap.get("updated_at") or "never"))
+    table.add_row("Balance", str(snap.get("balance_dollars") or snap.get("cash") or "—"))
+    table.add_row("Intended", f"{intended['side']} {intended['n_contracts']} · {intended['week_ending']}")
+    table.add_row("Reason", intended["reason"])
+    market = snap.get("market") or {}
+    table.add_row("ATM", str(market.get("ticker") or "—"))
+    pos = snap.get("position") or {}
+    table.add_row("Position", "n/a" if not pos else f"{pos.get('side')} {pos.get('n_contracts')} {pos.get('ticker')}")
+    if snap.get("error"):
+        table.add_row("Error", str(snap["error"]))
+    console.print(table)
+
+
+@kalshi_app.command("snapshot")
+def kalshi_snapshot_cmd() -> None:
+    """Pull demo balance / KXNATGASW book / positions from the Kalshi demo Trade API."""
+    from kalshi_wx.kalshi import KalshiError
+    from natgas.kalshi_ng.sync import take_snapshot
+
+    try:
+        snap = take_snapshot()
+    except KalshiError as exc:
+        console.print(f"[red]Kalshi:[/red] {exc}")
+        raise typer.Exit(code=1) from exc
+    state = "connected" if snap.get("connected") else "disconnected"
+    market = (snap.get("market") or {}).get("ticker") or "—"
+    console.print(f"[green]Kalshi snapshot:[/green] {state} · {market}")
+    if snap.get("error"):
+        console.print(f"[yellow]{snap['error']}[/yellow]")
+
+
+@kalshi_app.command("sync")
+def kalshi_sync_cmd(
+    submit: bool = typer.Option(
+        False,
+        "--submit",
+        help="Place a Create Order V2 ticket on Kalshi demo. GitHub Actions passes this.",
+    ),
+) -> None:
+    """Enter ATM KXNATGASW Yes/No from the storage-surprise signal. Dry-run unless --submit."""
+    from kalshi_wx.kalshi import KalshiError
+    from natgas.kalshi_ng.sync import sync_kalshi_ng
+
+    try:
+        result = sync_kalshi_ng(submit=submit)
+    except KalshiError as exc:
+        console.print(f"[red]Kalshi:[/red] {exc}")
+        raise typer.Exit(code=1) from exc
+    table = Table(title="Kalshi demo sync" + ("" if submit else " (dry-run)"))
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Week", str(result["intended"]["week_ending"]))
+    table.add_row("Desired", f"{result['side']} {result['desired_qty']}")
+    table.add_row("Ticker", str(result.get("ticker") or "—"))
+    table.add_row("Action", result["note"])
+    console.print(table)
+
+
+tradovate_app = typer.Typer(help="Tradovate demo QG via REST API (CME E-mini NG)")
+app.add_typer(tradovate_app, name="tradovate")
+
+
+@tradovate_app.command("status")
+def tradovate_status_cmd() -> None:
+    """Show intended QG vs last Tradovate demo snapshot (does not place orders)."""
+    from natgas.ibkr.intended import intended_position
+    from natgas.tradovate.ledger import dashboard_payload
+
+    intended = intended_position()
+    snap = dashboard_payload()
+    table = Table(title="Tradovate demo")
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Account", str(snap.get("account_name") or snap.get("account_id") or ""))
+    table.add_row("Demo", "yes" if snap.get("is_demo") else "NO")
+    table.add_row("API", "connected" if snap.get("connected") else "disconnected")
+    table.add_row("Updated", str(snap.get("updated_at") or "never"))
+    table.add_row("Intended", f"{intended['side']} {intended['n_contracts']} QG · {intended['week_ending']}")
+    table.add_row("Reason", intended["reason"])
+    pos = snap.get("position") or {}
+    table.add_row("QG", "n/a" if not pos else f"{pos.get('position')} {pos.get('symbol')}")
+    if snap.get("error"):
+        table.add_row("Error", str(snap["error"]))
+    console.print(table)
+
+
+@tradovate_app.command("snapshot")
+def tradovate_snapshot_cmd() -> None:
+    """Pull demo account / QG position / orders from the Tradovate REST API."""
+    from natgas.tradovate.sync import take_snapshot
+
+    snap = take_snapshot()
+    state = "connected" if snap.get("connected") else "disconnected"
+    console.print(f"[green]Tradovate snapshot:[/green] {state} · {snap.get('account_name')}")
+    if snap.get("error"):
+        console.print(f"[yellow]{snap['error']}[/yellow]")
+
+
+@tradovate_app.command("sync")
+def tradovate_sync_cmd(
+    submit: bool = typer.Option(
+        False,
+        "--submit",
+        help="Place a DAY Market order on Tradovate demo. GitHub Actions passes this.",
+    ),
+) -> None:
+    """Align Tradovate demo QG with the storage-surprise signal. Dry-run unless --submit."""
+    from natgas.tradovate.client import TradovateError
+    from natgas.tradovate.sync import sync_tradovate
+
+    try:
+        result = sync_tradovate(submit=submit)
+    except TradovateError as exc:
+        console.print(f"[red]Tradovate:[/red] {exc}")
+        raise typer.Exit(code=1) from exc
+    table = Table(title="Tradovate demo sync" + ("" if submit else " (dry-run)"))
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Account", str(result.get("account_name") or result.get("account_id")))
+    table.add_row("Week", str(result["intended"]["week_ending"]))
+    table.add_row("Desired", f"{result['desired_qty']} QG")
+    table.add_row("Current", f"{result['current_qty']} QG")
+    table.add_row("Action", result["note"])
+    console.print(table)
+
+
+ibkr_app = typer.Typer(
+    help="IBKR paper QG via Client Portal Gateway (unused; Tradovate is the live paper path)"
+)
+app.add_typer(ibkr_app, name="ibkr")
+
+
+@ibkr_app.command("status")
+def ibkr_status_cmd() -> None:
+    """Show intended QG vs last IBKR paper snapshot (does not place orders)."""
+    from natgas.ibkr.intended import intended_position
+    from natgas.ibkr.ledger import dashboard_payload
+
+    intended = intended_position()
+    snap = dashboard_payload()
+    table = Table(title="IBKR paper")
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Account", str(snap.get("account_id") or ""))
+    table.add_row("Paper", "yes" if snap.get("is_paper") else "NO")
+    table.add_row("Gateway", "connected" if snap.get("connected") else "disconnected")
+    table.add_row("Updated", str(snap.get("updated_at") or "never"))
+    table.add_row("Intended", f"{intended['side']} {intended['n_contracts']} QG · {intended['week_ending']}")
+    table.add_row("Reason", intended["reason"])
+    pos = snap.get("position") or {}
+    table.add_row("IBKR QG", "n/a" if not pos else f"{pos.get('position')} @ {pos.get('mkt_price')}")
+    if snap.get("error"):
+        table.add_row("Error", str(snap["error"]))
+    console.print(table)
+
+
+@ibkr_app.command("snapshot")
+def ibkr_snapshot_cmd() -> None:
+    """Pull account / positions / orders from the Client Portal Gateway into the dashboard."""
+    from natgas.ibkr.sync import take_snapshot
+
+    snap = take_snapshot()
+    state = "connected" if snap.get("connected") else "disconnected"
+    console.print(f"[green]IBKR snapshot:[/green] {state} · {snap.get('account_id')}")
+    if snap.get("error"):
+        console.print(f"[yellow]{snap['error']}[/yellow]")
+
+
+@ibkr_app.command("sync")
+def ibkr_sync_cmd(
+    submit: bool = typer.Option(
+        False,
+        "--submit",
+        help="Place a DAY MKT order on paper DUR366397. GitHub Actions passes this.",
+    ),
+) -> None:
+    """Align IBKR paper QG with the storage-surprise signal. Dry-run unless --submit."""
+    from natgas.ibkr.client import IbkrError
+    from natgas.ibkr.sync import sync_ibkr
+
+    try:
+        result = sync_ibkr(submit=submit)
+    except IbkrError as exc:
+        console.print(f"[red]IBKR:[/red] {exc}")
+        raise typer.Exit(code=1) from exc
+    table = Table(title="IBKR paper sync" + ("" if submit else " (dry-run)"))
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Account", str(result["account_id"]))
+    table.add_row("Week", str(result["intended"]["week_ending"]))
+    table.add_row("Desired", f"{result['desired_qty']} QG")
+    table.add_row("Current", f"{result['current_qty']} QG")
+    table.add_row("Action", result["note"])
+    console.print(table)
+
+
 @app.command("paper")
 def paper_cmd(
     hindcast: bool = typer.Option(

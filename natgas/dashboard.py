@@ -74,6 +74,12 @@ _DASHBOARD_HTML = """<!DOCTYPE html>
     th { text-align: left; color: var(--muted); font-weight: 500; padding: 8px 6px; border-bottom: 1px solid var(--line); }
     td { padding: 8px 6px; border-bottom: 1px solid var(--line); font-family: "IBM Plex Mono", monospace; }
     .note { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.5; }
+    .module { margin-top: 22px; padding-top: 8px; }
+    .module-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .module-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+    .badge { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: var(--muted); }
+    .badge.paper { color: var(--accent); border-color: #245c48; }
+    .badge.off { color: var(--warn); border-color: #5c4a1f; }
   </style>
 </head>
 <body>
@@ -108,7 +114,7 @@ _DASHBOARD_HTML = """<!DOCTYPE html>
       </table>
     </div>
     <div class="card" style="margin-top:16px; overflow-x:auto">
-      <div class="label" style="margin-bottom:8px">Paper trades (QG, Wed close → Thu close)</div>
+      <div class="label" style="margin-bottom:8px">Settlement paper (QG, Wed close → Thu close · Henry Hub spot, not Tradovate)</div>
       <table>
         <thead>
           <tr>
@@ -120,6 +126,38 @@ _DASHBOARD_HTML = """<!DOCTYPE html>
         <tbody id="paper-rows"></tbody>
       </table>
     </div>
+    <section class="module" id="kalshi-ng">
+      <div class="module-head">
+        <h2>Kalshi demo</h2>
+        <span class="badge paper" id="kn-badge">DEMO · KXNATGASW</span>
+      </div>
+      <section class="kpis" id="kn-kpis"></section>
+      <div class="grid" style="margin-top:12px">
+        <div class="card" style="overflow-x:auto">
+          <div class="label" style="margin-bottom:8px">Account · ATM weekly NG · working orders</div>
+          <table>
+            <thead>
+              <tr><th>Kind</th><th>Detail</th><th>Qty / status</th><th>P&amp;L</th></tr>
+            </thead>
+            <tbody id="kn-book"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="label">Intended vs Kalshi</div>
+          <div id="kn-intended" class="value wait" style="font-size:22px;margin:10px 0 12px">—</div>
+          <div class="sub" id="kn-reason"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px; overflow-x:auto">
+        <div class="label" style="margin-bottom:8px">Order log</div>
+        <table>
+          <thead>
+            <tr><th>When</th><th>Week</th><th>Side</th><th>n</th><th>Status</th><th>Note</th></tr>
+          </thead>
+          <tbody id="kn-orders"></tbody>
+        </table>
+      </div>
+    </section>
     <p class="note">
       Consensus is logged independently of the model and never used as a feature.
       Street surveys (Reuters/NGI) are paywalled; the automated series is the
@@ -128,14 +166,19 @@ _DASHBOARD_HTML = """<!DOCTYPE html>
       (<code>ir.eia.gov/ngs/wngsr.json</code>) so a lagging Open Data API
       cannot leave the latest week blank. The gate requires 26 overlapping
       weeks with rolling MAE below consensus and surprise-direction hit rate
-      above 50%. Paper trading is a QG overlay on predicted surprise versus
-      consensus; it does not wait for the gate.
+      above 50%.       Settlement paper is a QG overlay on predicted surprise versus
+      consensus (Henry Hub spot fills); it does not wait for the gate.
+      Kalshi demo is a separate module: same signal, weekly NG
+      <code>KXNATGASW</code> Yes/No via Create Order V2 on
+      <code>external-api.demo.kalshi.co</code>. This page never places orders.
+      GitHub Actions runs <code>natgas kalshi sync --submit</code>.
+      Production Kalshi is refused.
       WeatherNext 3 is an A/B forecast source (purple) and does not drive paper
       trades. Next-week predictions require 7 complete forecast days — Maps
       Weather API is 10 days, so week+1 is usually available from Wednesday;
       full WeatherNext 3 (15 days) covers it from Saturday.
-      Rules are in <code>natgas/signal/translate.py</code>. Ledger:
-      <code>data/paper/trades.csv</code>.
+      Rules are in <code>natgas/signal/translate.py</code>. Ledgers:
+      <code>data/paper/trades.csv</code> and <code>data/paper/kalshi_ng_status.json</code>.
     </p>
   </main>
   <script>
@@ -225,6 +268,50 @@ _DASHBOARD_HTML = """<!DOCTYPE html>
         <td>${money(r.pnl_usd)}</td><td>${reason}</td>
       </tr>`;
     }).join("") || `<tr><td colspan="10">No paper rows yet — waiting for consensus + a model log.</td></tr>`;
+
+    const kn = payload.kalshi_ng || {};
+    const knPos = kn.position || {};
+    const knInt = kn.intended || {};
+    const knMkt = kn.market || {};
+    const knConnected = !!kn.connected;
+    const badge = document.getElementById("kn-badge");
+    badge.textContent = (knConnected ? "CONNECTED" : "API OFF") + " · " + (kn.is_demo ? "demo" : "not demo");
+    badge.className = "badge " + (knConnected ? "paper" : "off");
+    const knKpis = [
+      ["Account", kn.account_name || "Kalshi demo", kn.is_demo ? "demo.kalshi.co" : "not demo"],
+      ["Cash", money(kn.cash), kn.updated_at || "no snapshot"],
+      ["ATM ticker", knMkt.ticker || "—", knMkt.title || "KXNATGASW"],
+      ["Position", knPos.n_contracts == null ? "—" : (String(knPos.side || "").toUpperCase() + " " + knPos.n_contracts), knPos.ticker || "flat"],
+    ];
+    document.getElementById("kn-kpis").innerHTML = knKpis.map(([label, value, sub]) =>
+      `<div class="card"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`
+    ).join("");
+    const intendedEl = document.getElementById("kn-intended");
+    const intendedSide = (knInt.side || "flat").toUpperCase();
+    intendedEl.textContent = intendedSide + " " + (knInt.n_contracts ?? 0) + " (YES if long)";
+    intendedEl.className = "value " + (knInt.signed_qty ? "pass" : "wait");
+    document.getElementById("kn-reason").innerHTML = [
+      knInt.reason || "Run natgas kalshi snapshot after setting demo API keys from demo.kalshi.co.",
+      kn.error ? kn.error : (knConnected ? "Demo Trade API authenticated." : "No Kalshi demo snapshot yet."),
+      "Orders are not placed from this page. GitHub Actions runs natgas kalshi sync --submit.",
+    ].join("<br/>");
+    const bookRows = [];
+    if (knMkt.ticker) {
+      bookRows.push(`<tr><td>Market</td><td>${knMkt.ticker}</td><td>YES ${knMkt.yes_bid ?? "—"}/${knMkt.yes_ask ?? "—"}¢</td><td>${knMkt.floor_strike != null ? ("above $" + knMkt.floor_strike) : "—"}</td></tr>`);
+    }
+    if (knPos.n_contracts != null) {
+      bookRows.push(`<tr><td>Position</td><td>${knPos.ticker || knPos.event_ticker || ""}</td><td>${knPos.side} ${knPos.n_contracts}</td><td>—</td></tr>`);
+    }
+    (kn.working_orders || []).forEach(o => {
+      bookRows.push(`<tr><td>Order</td><td>${o.side || ""} ${o.ticker || ""} ${o.order_id || ""}</td><td>${o.quantity ?? "—"}</td><td>${o.status || ""}</td></tr>`);
+    });
+    document.getElementById("kn-book").innerHTML = bookRows.join("") || `<tr><td colspan="4">${kn.error || "No KXNATGASW position or working orders in the last snapshot."}</td></tr>`;
+    const orderRows = (kn.recent_orders || []).map(r => `<tr>
+      <td>${r.ts || ""}</td><td>${r.week_ending || ""}</td>
+      <td>${r.side || ""}</td><td>${r.quantity || ""}</td>
+      <td>${r.status || ""}</td><td>${r.note || ""}</td>
+    </tr>`).join("");
+    document.getElementById("kn-orders").innerHTML = orderRows || `<tr><td colspan="6">No Kalshi NG order log yet. Dry-runs land here too.</td></tr>`;
   </script>
 </body>
 </html>
@@ -354,7 +441,31 @@ def build_payload() -> dict:
         "n_consensus_weeks": 0 if consensus.empty else len(consensus),
         "n_predictions": 0 if preds.empty else len(preds),
         "paper": _paper_payload(),
+        "kalshi_ng": _kalshi_ng_payload(),
     }
+
+
+def _kalshi_ng_payload() -> dict:
+    try:
+        from natgas.ibkr.intended import intended_position
+        from natgas.kalshi_ng.ledger import dashboard_payload
+
+        payload = dashboard_payload()
+        if not payload.get("intended"):
+            payload["intended"] = intended_position()
+        return payload
+    except (OSError, ValueError):
+        return {
+            "broker": "kalshi",
+            "is_demo": True,
+            "connected": False,
+            "error": "Kalshi demo snapshot unavailable",
+            "intended": None,
+            "position": None,
+            "working_orders": [],
+            "recent_orders": [],
+            "market": None,
+        }
 
 
 def _paper_payload() -> dict:

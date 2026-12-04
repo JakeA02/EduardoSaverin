@@ -16,10 +16,30 @@ INTERIM_DIR = DATA_DIR / "interim"
 LOGS_DIR = ROOT / "logs" / "kalshi"
 DASHBOARD_DIR = ROOT / "dashboard" / "kalshi"
 
+# Matches kalshi/endpoints.ts and https://docs.kalshi.com/getting_started/api_environments
 KALSHI_PROD_BASE_URL = os.getenv(
     "KALSHI_PROD_BASE_URL",
     "https://external-api.kalshi.com/trade-api/v2",
 )
+KALSHI_DEMO_BASE_URL = os.getenv(
+    "KALSHI_DEMO_BASE_URL",
+    "https://external-api.demo.kalshi.co/trade-api/v2",
+)
+KALSHI_DEMO_BASE_URL_ALT = "https://demo-api.kalshi.co/trade-api/v2"
+KALSHI_DEMO_WS_URL = os.getenv(
+    "KALSHI_DEMO_WS_URL",
+    "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+)
+# Also supported (the host in the public demo_env docs).
+KALSHI_DEMO_WS_URL_ALT = "wss://demo-api.kalshi.co/trade-api/ws/v2"
+KALSHI_API_KEY_ID = os.getenv("KALSHI_API_KEY_ID", "") or ""
+KALSHI_PRIVATE_KEY = os.getenv("KALSHI_PRIVATE_KEY", "") or ""
+KALSHI_PRIVATE_KEY_PATH = os.getenv("KALSHI_PRIVATE_KEY_PATH", "") or ""
+KALSHI_ALLOW_LIVE = (os.getenv("KALSHI_ALLOW_LIVE") or "").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
 GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "") or os.getenv(
     "GOOGLE_WEATHER_API_KEY", ""
 )

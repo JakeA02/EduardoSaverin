@@ -24,6 +24,53 @@ WAREHOUSE_PATH = DATA_DIR / "warehouse.duckdb"
 EIA_API_KEY = os.getenv("EIA_API_KEY", "")
 EIA_BASE_URL = "https://api.eia.gov/v2"
 
+# Interactive Brokers Client Portal Gateway — paper QG only.
+# Individual accounts have no OAuth. GitHub Actions talks to an always-on
+# gateway (Fly / ibkr_gateway) using IBKR_BASE_URL + IBKR_GATEWAY_TOKEN.
+# Log the gateway in with the paper username. Live accounts are refused.
+IBKR_BASE_URL = os.getenv("IBKR_BASE_URL") or "https://localhost:5000"
+IBKR_ACCOUNT_ID = os.getenv("IBKR_ACCOUNT_ID") or "DUR366397"
+IBKR_QG_CONID = os.getenv("IBKR_QG_CONID") or ""
+IBKR_GATEWAY_TOKEN = os.getenv("IBKR_GATEWAY_TOKEN") or ""
+IBKR_STATUS_PATH = PAPER_DIR / "ibkr_status.json"
+IBKR_ORDERS_PATH = PAPER_DIR / "ibkr_orders.csv"
+
+# Tradovate/NinjaTrader demo — real REST API, CME QG. Live host is refused.
+TRADOVATE_BASE_URL = os.getenv("TRADOVATE_BASE_URL") or "https://demo.tradovateapi.com/v1"
+TRADOVATE_USER = os.getenv("TRADOVATE_USER") or ""
+TRADOVATE_PASSWORD = os.getenv("TRADOVATE_PASSWORD") or ""
+TRADOVATE_CID = os.getenv("TRADOVATE_CID") or ""
+TRADOVATE_SEC = os.getenv("TRADOVATE_SEC") or ""
+TRADOVATE_DEVICE_ID = os.getenv("TRADOVATE_DEVICE_ID") or ""
+TRADOVATE_ACCOUNT = os.getenv("TRADOVATE_ACCOUNT") or ""
+TRADOVATE_SYMBOL = os.getenv("TRADOVATE_SYMBOL") or "QG"
+TRADOVATE_APP_ID = os.getenv("TRADOVATE_APP_ID") or "EduardoSaverin"
+TRADOVATE_APP_VERSION = os.getenv("TRADOVATE_APP_VERSION") or "0.1"
+TRADOVATE_ALLOW_LIVE = (os.getenv("TRADOVATE_ALLOW_LIVE") or "").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
+TRADOVATE_STATUS_PATH = PAPER_DIR / "tradovate_status.json"
+TRADOVATE_ORDERS_PATH = PAPER_DIR / "tradovate_orders.csv"
+
+# Kalshi demo — weekly NG event contracts (KXNATGASW). Same RSA keys as kalshi/.
+# Demo hosts only. Production is refused unless KALSHI_ALLOW_LIVE=1.
+KALSHI_DEMO_BASE_URL = os.getenv("KALSHI_DEMO_BASE_URL") or (
+    "https://external-api.demo.kalshi.co/trade-api/v2"
+)
+KALSHI_DEMO_WS_URL = os.getenv("KALSHI_DEMO_WS_URL") or (
+    "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
+)
+KALSHI_NG_SERIES = os.getenv("KALSHI_NG_SERIES") or "KXNATGASW"
+KALSHI_ALLOW_LIVE = (os.getenv("KALSHI_ALLOW_LIVE") or "").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
+KALSHI_NG_STATUS_PATH = PAPER_DIR / "kalshi_ng_status.json"
+KALSHI_NG_ORDERS_PATH = PAPER_DIR / "kalshi_ng_orders.csv"
+
 # Maps Platform Weather API (WeatherNext 3). 10k calls/month free.
 GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "") or os.getenv("GOOGLE_WEATHER_API_KEY", "")
 

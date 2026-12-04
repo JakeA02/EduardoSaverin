@@ -49,11 +49,13 @@ Add `GOOGLE_MAPS_API_KEY` as a repo secret to enable the WeatherNext 3 A/B (and 
 ```
 natgas/           Python package (EIA storage)
 kalshi_wx/        Python package (Kalshi weather vs WeatherNext 3)
-kalshi/           TypeScript Kalshi client (demo orders; not on the live path yet)
+kalshi/           TypeScript Kalshi client (demo URLs + Create Order V2; Python reuses this)
 weather_bot/      Polymarket + Kalshi trading bot (separate FastAPI + React app)
 dashboard/        Nat-gas Vercel root
 dashboard/kalshi/ Kalshi weather dashboard (served at /kalshi/)
 dashboard/bot/    Trading bot React dashboard (served at /bot/)
+natgas/kalshi_ng/  Kalshi demo weekly NG (KXNATGASW Yes/No)
+natgas/tradovate/ Tradovate demo REST client (unused; Kalshi is the live paper path)
 data/raw/         Versioned Parquet snapshots (gitignored)
 data/interim/     Models, backtest outputs
 logs/predictions/ Nat-gas JSON prediction log
@@ -73,6 +75,10 @@ tests/            Unit tests
 | `natgas backtest --model lgbm` | Same, with gradient boosting |
 | `natgas ingest consensus` | Pull Trading Economics survey estimates (Investing.com if reachable) |
 | `natgas paper` | Open/settle QG paper trades from prediction vs consensus |
+| `natgas kalshi status` | Show intended signal vs last Kalshi demo snapshot |
+| `natgas kalshi snapshot` | Pull demo balance / KXNATGASW ATM / positions |
+| `natgas kalshi sync` | Dry-run the Create Order V2 ticket that would enter ATM weekly NG |
+| `natgas kalshi sync --submit` | Place that ticket on Kalshi demo (CI does this) |
 | `natgas dashboard` | Write static dashboard to `dashboard/` |
 | `natgas benchmark` | Compare backtest vs analyst consensus (Phase 4 gate) |
 | `natgas ingest weathernext` | Maps Weather API → division HDD/CDD (WeatherNext 3) |
@@ -117,12 +123,44 @@ Hypothetical **QG** (E-mini NG) trades from predicted surprise vs consensus. Rul
 - Short QG if it expects a *fatter* injection (≥ +5 Bcf)
 - 1 contract in the 5–15 Bcf band, 2 contracts above 15, otherwise flat
 Fills use EIA Henry Hub spot (RNGWHHD) as a proxy for NG settlement; the official print can lag 1–2 sessions, so a working order may stay open over a weekend.
-- This is **not** a live IBKR account — settlement-price P&L only
+- Settlement fills are **not** IBKR — Henry Hub spot P&L only
 
 ```bash
 uv run natgas paper --hindcast
 uv run natgas dashboard
 ```
+
+## Kalshi demo (autonomous weekly NG)
+
+Same surprise signal, real **Kalshi demo** tickets on weekly natural-gas event contracts (`KXNATGASW`: “NG close above $X”). Reuses the existing RSA-PSS client (`kalshi/client.ts` / `kalshi_wx/kalshi.py`): Create Order V2 (`POST /portfolio/events/orders`), demo REST `https://external-api.demo.kalshi.co/trade-api/v2`, demo WS `wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2` (also `wss://demo-api.kalshi.co/trade-api/ws/v2`). Demo keys from [demo.kalshi.co](https://demo.kalshi.co) do not work on production. Production hosts are refused.
+
+Long storage-surprise (bullish price) buys YES on the ATM “above $X” rung; short buys NO (sell YES at `1 − no_price`). Contract count matches the QG size (1 or 2). Event contracts are held through the print — they are not flattened Thursday morning. Legacy `/portfolio/orders` writes are 410 Gone and are not used.
+
+```
+Forecast cron (GitHub Actions)
+  → natgas kalshi sync --submit
+  → POST external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders
+  → demo KXNATGASW
+```
+
+Vercel never places orders. Put **demo** keys in `.env` (local) and GitHub Actions secrets (CI) — never on Vercel.
+
+```bash
+# .env (gitignored) — keys minted on demo.kalshi.co
+KALSHI_API_KEY_ID=...
+# rsa.txt at repo root, or:
+# KALSHI_PRIVATE_KEY=...
+```
+
+```bash
+uv run natgas kalshi status     # intended vs last snapshot
+uv run natgas kalshi snapshot   # balance, ATM weekly NG, positions
+uv run natgas kalshi sync       # dry-run (default)
+uv run natgas kalshi sync --submit
+uv run natgas dashboard         # module reads data/paper/kalshi_ng_status.json
+```
+
+Entry is Wednesday 00:00 ET through the Thursday 10:30 ET print. Size cap is 2 contracts. GitHub secrets: `KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY` (demo).
 
 ## Kalshi weather (daily / weekly)
 
