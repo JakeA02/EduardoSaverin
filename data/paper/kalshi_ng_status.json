@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 14:18 UTC",
+  "updated_at": "2026-12-04 14:25 UTC",
   "broker": "kalshi",
   "venue": "kalshi-demo",
   "is_demo": true,
@@ -26,6 +26,19 @@
   "position": null,
   "working_orders": [],
   "recent_orders": [
+    {
+      "ts": "2026-12-04 14:25 UTC",
+      "week_ending": "2026-12-04",
+      "action": "skip",
+      "side": "flat",
+      "quantity": "0",
+      "ticker": "",
+      "event_ticker": "",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "false",
+      "note": "before Wednesday entry window for 2026-12-04"
+    },
     {
       "ts": "2026-12-04 14:17 UTC",
       "week_ending": "2026-12-04",

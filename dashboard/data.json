@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 14:18 UTC",
+  "generated_at": "2026-12-04 14:25 UTC",
   "latest": {
     "week_ending": "2026-12-04",
     "predicted": 3.700290728964465,
@@ -13,8 +13,8 @@
   },
   "next_week": {
     "week_ending": "2026-12-11",
-    "predicted": -32.848865371179485,
-    "predicted_wn3": -32.848865371179485,
+    "predicted": -32.709572518319845,
+    "predicted_wn3": -32.709572518319845,
     "consensus": null,
     "actual": null,
     "source": null,
@@ -215,8 +215,8 @@
     },
     {
       "week_ending": "2026-12-11",
-      "predicted": -32.848865371179485,
-      "predicted_wn3": -32.848865371179485,
+      "predicted": -32.709572518319845,
+      "predicted_wn3": -32.709572518319845,
       "consensus": null,
       "actual": null,
       "source": null,
@@ -469,7 +469,7 @@
         "predicted_surprise": -18.8550050390074,
         "actual_surprise": -1.0,
         "entry_price": 3.552000045776367,
-        "exit_price": 3.6589999198913574,
+        "exit_price": 3.658999919891357,
         "pnl_usd": 525.0,
         "reasoning_ok": true,
         "note": "large long 2 QG on -18.9 Bcf predicted surprise; reasoning held",
@@ -478,7 +478,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-04 14:18 UTC",
+    "updated_at": "2026-12-04 14:25 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -505,6 +505,19 @@
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-04 14:25 UTC",
+        "week_ending": "2026-12-04",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-04"
+      },
       {
         "ts": "2026-12-04 14:17 UTC",
         "week_ending": "2026-12-04",
