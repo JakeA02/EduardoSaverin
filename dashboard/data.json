@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 22:08 UTC",
+  "generated_at": "2026-12-05 11:00 UTC",
   "latest": {
     "week_ending": "2026-12-04",
     "predicted": 3.700290728964465,
@@ -13,8 +13,8 @@
   },
   "next_week": {
     "week_ending": "2026-12-11",
-    "predicted": -33.141301986527196,
-    "predicted_wn3": -33.141301986527196,
+    "predicted": -42.55000128143766,
+    "predicted_wn3": -42.55000128143766,
     "consensus": null,
     "actual": null,
     "source": null,
@@ -215,8 +215,8 @@
     },
     {
       "week_ending": "2026-12-11",
-      "predicted": -33.141301986527196,
-      "predicted_wn3": -33.141301986527196,
+      "predicted": -42.55000128143766,
+      "predicted_wn3": -42.55000128143766,
       "consensus": null,
       "actual": null,
       "source": null,
@@ -478,7 +478,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-04 22:08 UTC",
+    "updated_at": "2026-12-05 11:00 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -505,6 +505,19 @@
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-05 11:00 UTC",
+        "week_ending": "2026-12-04",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-04"
+      },
       {
         "ts": "2026-12-04 22:08 UTC",
         "week_ending": "2026-12-04",
