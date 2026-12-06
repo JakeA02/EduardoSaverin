@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-05 21:59 UTC",
+  "generated_at": "2026-12-06 10:41 UTC",
   "latest": {
     "week_ending": "2026-12-04",
-    "predicted": 3.700290728964465,
-    "predicted_wn3": 3.700290728964465,
+    "predicted": -34.81057653638257,
+    "predicted_wn3": -34.81057653638257,
     "consensus": null,
     "actual": null,
     "source": null,
     "model_version": "baseline-ols-v0.2-calibrated",
-    "nwp_source": "weathernext3",
+    "nwp_source": "cpc-ndfd",
     "model_minus_consensus": null
   },
   "next_week": {
@@ -205,13 +205,13 @@
     },
     {
       "week_ending": "2026-12-04",
-      "predicted": 3.700290728964465,
-      "predicted_wn3": 3.700290728964465,
+      "predicted": -34.81057653638257,
+      "predicted_wn3": -34.81057653638257,
       "consensus": null,
       "actual": null,
       "source": null,
       "model_version": "baseline-ols-v0.2-calibrated",
-      "nwp_source": "weathernext3"
+      "nwp_source": "cpc-ndfd"
     },
     {
       "week_ending": "2026-12-11",
@@ -478,7 +478,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-05 21:59 UTC",
+    "updated_at": "2026-12-06 10:41 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -494,7 +494,7 @@
       "entry_start": "2026-12-09T00:00:00-05:00",
       "release_at": "2026-12-10T10:30:00-05:00",
       "in_window": false,
-      "predicted": 3.700290728964465,
+      "predicted": -34.81057653638257,
       "consensus": null,
       "side": "flat",
       "n_contracts": 0,
@@ -505,6 +505,19 @@
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-06 10:41 UTC",
+        "week_ending": "2026-12-04",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-04"
+      },
       {
         "ts": "2026-12-05 21:59 UTC",
         "week_ending": "2026-12-04",

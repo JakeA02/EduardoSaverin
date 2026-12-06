@@ -1304,3 +1304,4 @@ opened_ts,settled_ts,status,strategy,ticker,event_ticker,kind,city,target_date,s
 2026-12-05T21:59:41Z,,open,near,KXHIGHPHIL-26DEC06-T56,KXHIGHPHIL-26DEC06,high,PHIL,2026-12-06,yes,1,0.5177,0.11,0.09,0.4009,0.0069,,,,2026-12-07T09:00:00Z,paper · near · no live order
 2026-12-05T21:59:41Z,,open,near,KXHIGHTDAL-26DEC06-T72,KXHIGHTDAL-26DEC06,high,DAL,2026-12-06,no,1,0.2358,0.35,0.655,0.3983,0.0159,,,,2026-12-07T09:00:00Z,paper · near · no live order
 2026-12-05T21:59:41Z,,open,near,KXHIGHMIA-26DEC06-B85.5,KXHIGHMIA-26DEC06,high,MIA,2026-12-06,no,1,0.251,0.39,0.615,0.3423,0.0167,,,,2026-12-07T09:00:00Z,paper · near · no live order
+2026-12-06T10:41:56Z,,open,near,KXRAIN-26DEC07-ATL,KXRAIN-26DEC07,rain,ATL,2026-12-07,yes,1,0.6042,0.47,0.435,0.1168,0.0174,,,,2026-12-08T09:00:00Z,paper · near · no live order
