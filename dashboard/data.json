@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-08 23:06 UTC",
+  "generated_at": "2026-12-09 15:16 UTC",
   "latest": {
     "week_ending": "2026-12-04",
     "predicted": -34.81057653638257,
     "predicted_wn3": -34.81057653638257,
-    "consensus": null,
+    "consensus": -27.0,
     "actual": null,
-    "source": null,
+    "source": "tradingeconomics",
     "model_version": "baseline-ols-v0.2-calibrated",
     "nwp_source": "cpc-ndfd",
-    "model_minus_consensus": null
+    "model_minus_consensus": -7.81057653638257
   },
   "next_week": {
     "week_ending": "2026-12-11",
@@ -207,9 +207,9 @@
       "week_ending": "2026-12-04",
       "predicted": -34.81057653638257,
       "predicted_wn3": -34.81057653638257,
-      "consensus": null,
+      "consensus": -27.0,
       "actual": null,
-      "source": null,
+      "source": "tradingeconomics",
       "model_version": "baseline-ols-v0.2-calibrated",
       "nwp_source": "cpc-ndfd"
     },
@@ -224,18 +224,23 @@
       "nwp_source": "weathernext3"
     }
   ],
-  "n_consensus_weeks": 17,
+  "n_consensus_weeks": 18,
   "n_predictions": 16,
   "paper": {
     "strategy": "surprise-qg-v0.1",
     "n_settled": 17,
-    "n_open": 0,
+    "n_open": 1,
     "n_skipped": 0,
     "cumulative_pnl_usd": 1077.5,
     "win_rate": 0.47058823529411764,
     "reasoning_hit_rate": 0.5333333333333333,
     "consecutive_losses": 0,
-    "latest_open": null,
+    "latest_open": {
+      "week_ending": "2026-12-04",
+      "side": "long",
+      "n_contracts": 1,
+      "predicted_surprise": -7.81057653638257
+    },
     "trades": [
       {
         "week_ending": "2026-08-07",
@@ -474,11 +479,25 @@
         "reasoning_ok": true,
         "note": "large long 2 QG on -18.9 Bcf predicted surprise; reasoning held",
         "source": "live"
+      },
+      {
+        "week_ending": "2026-12-04",
+        "status": "open",
+        "side": "long",
+        "n_contracts": 1,
+        "predicted_surprise": -7.81057653638257,
+        "actual_surprise": null,
+        "entry_price": null,
+        "exit_price": null,
+        "pnl_usd": null,
+        "reasoning_ok": null,
+        "note": "standard long 1 QG on -7.8 Bcf predicted surprise",
+        "source": "live"
       }
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-08 23:06 UTC",
+    "updated_at": "2026-12-09 15:16 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -493,18 +512,31 @@
       "week_ending": "2026-12-04",
       "entry_start": "2026-12-09T00:00:00-05:00",
       "release_at": "2026-12-10T10:30:00-05:00",
-      "in_window": false,
+      "in_window": true,
       "predicted": -34.81057653638257,
-      "consensus": null,
-      "side": "flat",
-      "n_contracts": 0,
-      "signed_qty": 0,
-      "reason": "before Wednesday entry window for 2026-12-04",
+      "consensus": -27.0,
+      "side": "long",
+      "n_contracts": 1,
+      "signed_qty": 1,
+      "reason": "standard long 1 QG on -7.8 Bcf predicted surprise",
       "standing_down": false
     },
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-09 15:16 UTC",
+        "week_ending": "2026-12-04",
+        "action": "skip",
+        "side": "yes",
+        "quantity": "1",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "no open KXNATGASW book on demo for a yes take"
+      },
       {
         "ts": "2026-12-08 23:06 UTC",
         "week_ending": "2026-12-04",
