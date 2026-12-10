@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-09 15:16 UTC",
+  "generated_at": "2026-12-10 02:22 UTC",
   "latest": {
     "week_ending": "2026-12-04",
     "predicted": -34.81057653638257,
     "predicted_wn3": -34.81057653638257,
-    "consensus": -27.0,
+    "consensus": -29.0,
     "actual": null,
     "source": "tradingeconomics",
     "model_version": "baseline-ols-v0.2-calibrated",
     "nwp_source": "cpc-ndfd",
-    "model_minus_consensus": -7.81057653638257
+    "model_minus_consensus": -5.81057653638257
   },
   "next_week": {
     "week_ending": "2026-12-11",
@@ -207,7 +207,7 @@
       "week_ending": "2026-12-04",
       "predicted": -34.81057653638257,
       "predicted_wn3": -34.81057653638257,
-      "consensus": -27.0,
+      "consensus": -29.0,
       "actual": null,
       "source": "tradingeconomics",
       "model_version": "baseline-ols-v0.2-calibrated",
@@ -239,7 +239,7 @@
       "week_ending": "2026-12-04",
       "side": "long",
       "n_contracts": 1,
-      "predicted_surprise": -7.81057653638257
+      "predicted_surprise": -5.81057653638257
     },
     "trades": [
       {
@@ -485,19 +485,19 @@
         "status": "open",
         "side": "long",
         "n_contracts": 1,
-        "predicted_surprise": -7.81057653638257,
+        "predicted_surprise": -5.81057653638257,
         "actual_surprise": null,
         "entry_price": null,
         "exit_price": null,
         "pnl_usd": null,
         "reasoning_ok": null,
-        "note": "standard long 1 QG on -7.8 Bcf predicted surprise",
+        "note": "standard long 1 QG on -5.8 Bcf predicted surprise",
         "source": "live"
       }
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-09 15:16 UTC",
+    "updated_at": "2026-12-10 02:21 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -514,16 +514,29 @@
       "release_at": "2026-12-10T10:30:00-05:00",
       "in_window": true,
       "predicted": -34.81057653638257,
-      "consensus": -27.0,
+      "consensus": -29.0,
       "side": "long",
       "n_contracts": 1,
       "signed_qty": 1,
-      "reason": "standard long 1 QG on -7.8 Bcf predicted surprise",
+      "reason": "standard long 1 QG on -5.8 Bcf predicted surprise",
       "standing_down": false
     },
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-10 02:21 UTC",
+        "week_ending": "2026-12-04",
+        "action": "skip",
+        "side": "yes",
+        "quantity": "1",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "no open KXNATGASW book on demo for a yes take"
+      },
       {
         "ts": "2026-12-09 15:16 UTC",
         "week_ending": "2026-12-04",
