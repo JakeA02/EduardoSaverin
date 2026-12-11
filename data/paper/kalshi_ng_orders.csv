@@ -14,3 +14,4 @@ ts,week_ending,action,side,quantity,ticker,event_ticker,order_id,status,dry_run,
 2026-12-09 15:16 UTC,2026-12-04,skip,yes,1,,,,skip,false,no open KXNATGASW book on demo for a yes take
 2026-12-10 02:21 UTC,2026-12-04,skip,yes,1,,,,skip,false,no open KXNATGASW book on demo for a yes take
 2026-12-10 08:59 UTC,2026-12-04,skip,yes,1,,,,skip,false,no open KXNATGASW book on demo for a yes take
+2026-12-11 07:15 UTC,2026-12-11,skip,flat,0,KXNATGASW-26DEC1117-T3.499,KXNATGASW-26DEC1117,,skip,false,before Wednesday entry window for 2026-12-11

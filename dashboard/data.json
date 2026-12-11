@@ -1,17 +1,6 @@
 {
-  "generated_at": "2026-12-10 08:59 UTC",
+  "generated_at": "2026-12-11 07:15 UTC",
   "latest": {
-    "week_ending": "2026-12-04",
-    "predicted": -34.81057653638257,
-    "predicted_wn3": -34.81057653638257,
-    "consensus": -29.0,
-    "actual": null,
-    "source": "tradingeconomics",
-    "model_version": "baseline-ols-v0.2-calibrated",
-    "nwp_source": "cpc-ndfd",
-    "model_minus_consensus": -5.81057653638257
-  },
-  "next_week": {
     "week_ending": "2026-12-11",
     "predicted": -41.7124016075998,
     "predicted_wn3": -41.7124016075998,
@@ -22,15 +11,26 @@
     "nwp_source": "weathernext3",
     "model_minus_consensus": null
   },
+  "next_week": {
+    "week_ending": "2026-12-18",
+    "predicted": -80.64759710780798,
+    "predicted_wn3": -80.64759710780798,
+    "consensus": null,
+    "actual": null,
+    "source": null,
+    "model_version": "baseline-ols-v0.2-calibrated",
+    "nwp_source": "weathernext3",
+    "model_minus_consensus": null
+  },
   "gate": {
-    "n_weeks": 14,
-    "model_mae": 9.122435702229371,
-    "consensus_mae": 4.214285714285714,
+    "n_weeks": 15,
+    "model_mae": 9.301645091172919,
+    "consensus_mae": 4.333333333333333,
     "rolling_26_model_mae": null,
     "rolling_26_consensus_mae": null,
-    "surprise_hit_rate": 0.5714285714285714,
+    "surprise_hit_rate": 0.5333333333333333,
     "gate_pass": null,
-    "gate_reason": "Need 26 overlapping weeks for the rolling gate; have 14."
+    "gate_reason": "Need 26 overlapping weeks for the rolling gate; have 15."
   },
   "series": [
     {
@@ -208,7 +208,7 @@
       "predicted": -34.81057653638257,
       "predicted_wn3": -34.81057653638257,
       "consensus": -29.0,
-      "actual": null,
+      "actual": -23.0,
       "source": "tradingeconomics",
       "model_version": "baseline-ols-v0.2-calibrated",
       "nwp_source": "cpc-ndfd"
@@ -222,25 +222,30 @@
       "source": null,
       "model_version": "baseline-ols-v0.2-calibrated",
       "nwp_source": "weathernext3"
+    },
+    {
+      "week_ending": "2026-12-18",
+      "predicted": -80.64759710780798,
+      "predicted_wn3": -80.64759710780798,
+      "consensus": null,
+      "actual": null,
+      "source": null,
+      "model_version": "baseline-ols-v0.2-calibrated",
+      "nwp_source": "weathernext3"
     }
   ],
   "n_consensus_weeks": 18,
-  "n_predictions": 16,
+  "n_predictions": 17,
   "paper": {
     "strategy": "surprise-qg-v0.1",
-    "n_settled": 17,
-    "n_open": 1,
+    "n_settled": 18,
+    "n_open": 0,
     "n_skipped": 0,
-    "cumulative_pnl_usd": 1077.5,
-    "win_rate": 0.47058823529411764,
-    "reasoning_hit_rate": 0.5333333333333333,
+    "cumulative_pnl_usd": 1887.5,
+    "win_rate": 0.5,
+    "reasoning_hit_rate": 0.5,
     "consecutive_losses": 0,
-    "latest_open": {
-      "week_ending": "2026-12-04",
-      "side": "long",
-      "n_contracts": 1,
-      "predicted_surprise": -5.81057653638257
-    },
+    "latest_open": null,
     "trades": [
       {
         "week_ending": "2026-08-07",
@@ -482,22 +487,22 @@
       },
       {
         "week_ending": "2026-12-04",
-        "status": "open",
+        "status": "settled",
         "side": "long",
         "n_contracts": 1,
         "predicted_surprise": -5.81057653638257,
-        "actual_surprise": null,
-        "entry_price": null,
-        "exit_price": null,
-        "pnl_usd": null,
-        "reasoning_ok": null,
-        "note": "standard long 1 QG on -5.8 Bcf predicted surprise",
+        "actual_surprise": 6.0,
+        "entry_price": 3.6480000019073486,
+        "exit_price": 3.973999977111816,
+        "pnl_usd": 810.0,
+        "reasoning_ok": false,
+        "note": "standard long 1 QG on -5.8 Bcf predicted surprise; reasoning failed (lucky P&L possible)",
         "source": "live"
       }
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-10 08:59 UTC",
+    "updated_at": "2026-12-11 07:15 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -509,21 +514,34 @@
     "balance_dollars": 1009.9542,
     "account_name": "Kalshi demo",
     "intended": {
-      "week_ending": "2026-12-04",
-      "entry_start": "2026-12-09T00:00:00-05:00",
-      "release_at": "2026-12-10T10:30:00-05:00",
-      "in_window": true,
-      "predicted": -34.81057653638257,
-      "consensus": -29.0,
-      "side": "long",
-      "n_contracts": 1,
-      "signed_qty": 1,
-      "reason": "standard long 1 QG on -5.8 Bcf predicted surprise",
+      "week_ending": "2026-12-11",
+      "entry_start": "2026-12-16T00:00:00-05:00",
+      "release_at": "2026-12-17T10:30:00-05:00",
+      "in_window": false,
+      "predicted": -41.7124016075998,
+      "consensus": null,
+      "side": "flat",
+      "n_contracts": 0,
+      "signed_qty": 0,
+      "reason": "before Wednesday entry window for 2026-12-11",
       "standing_down": false
     },
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-11 07:15 UTC",
+        "week_ending": "2026-12-11",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "KXNATGASW-26DEC1117-T3.499",
+        "event_ticker": "KXNATGASW-26DEC1117",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-11"
+      },
       {
         "ts": "2026-12-10 08:59 UTC",
         "week_ending": "2026-12-04",
@@ -721,12 +739,12 @@
       }
     ],
     "market": {
-      "ticker": "KXNATGASW-26DEC1117-T3.999",
+      "ticker": "KXNATGASW-26DEC1117-T3.499",
       "event_ticker": "KXNATGASW-26DEC1117",
-      "title": "Will the natural gas close price be above 3.999 USD/MMBtu on December 11, 2026 at 5:00 PM EST?",
-      "yes_bid": null,
-      "yes_ask": null,
-      "floor_strike": 3.999
+      "title": "Will the natural gas close price be above 3.499 USD/MMBtu on December 11, 2026 at 5:00 PM EST?",
+      "yes_bid": 51,
+      "yes_ask": 55,
+      "floor_strike": 3.499
     }
   }
 }
