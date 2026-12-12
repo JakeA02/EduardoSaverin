@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 07:22 UTC",
+  "generated_at": "2026-12-12 01:46 UTC",
   "latest": {
     "week_ending": "2026-12-11",
     "predicted": -41.7124016075998,
@@ -13,8 +13,8 @@
   },
   "next_week": {
     "week_ending": "2026-12-18",
-    "predicted": -80.64759710780798,
-    "predicted_wn3": -80.64759710780798,
+    "predicted": -85.82002596526114,
+    "predicted_wn3": -85.82002596526114,
     "consensus": null,
     "actual": null,
     "source": null,
@@ -225,8 +225,8 @@
     },
     {
       "week_ending": "2026-12-18",
-      "predicted": -80.64759710780798,
-      "predicted_wn3": -80.64759710780798,
+      "predicted": -85.82002596526114,
+      "predicted_wn3": -85.82002596526114,
       "consensus": null,
       "actual": null,
       "source": null,
@@ -502,7 +502,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-11 07:22 UTC",
+    "updated_at": "2026-12-12 01:46 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -529,6 +529,19 @@
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-12 01:46 UTC",
+        "week_ending": "2026-12-11",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-11"
+      },
       {
         "ts": "2026-12-11 07:22 UTC",
         "week_ending": "2026-12-11",
@@ -752,12 +765,12 @@
       }
     ],
     "market": {
-      "ticker": "KXNATGASW-26DEC1117-T3.499",
-      "event_ticker": "KXNATGASW-26DEC1117",
-      "title": "Will the natural gas close price be above 3.499 USD/MMBtu on December 11, 2026 at 5:00 PM EST?",
-      "yes_bid": 53,
-      "yes_ask": 55,
-      "floor_strike": 3.499
+      "ticker": "KXNATGASW-26DEC1817-T3.999",
+      "event_ticker": "KXNATGASW-26DEC1817",
+      "title": "Will the natural gas close price be above 3.999 USD/MMBtu on December 18, 2026 at 5:00 PM EST?",
+      "yes_bid": null,
+      "yes_ask": null,
+      "floor_strike": 3.999
     }
   }
 }
