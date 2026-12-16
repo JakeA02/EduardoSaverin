@@ -1364,3 +1364,6 @@ opened_ts,settled_ts,status,strategy,ticker,event_ticker,kind,city,target_date,s
 2026-12-15T05:28:36Z,,open,far,KXRAINWKND-26DEC19-SATX,KXRAINWKND-26DEC19,rain_weekend,SAT,2026-12-19,yes,1,0.4864,0.12,0.09,0.359,0.0074,,,,2026-12-21T06:00:00Z,paper · far · no live order
 2026-12-15T05:28:36Z,,open,far,KXRAINWKND-26DEC19-AUS,KXRAINWKND-26DEC19,rain_weekend,AUS,2026-12-19,yes,1,0.462,0.12,0.095,0.3346,0.0074,,,,2026-12-21T06:00:00Z,paper · far · no live order
 2026-12-15T05:28:36Z,,open,far,KXRAINWKND-26DEC19-MIN,KXRAINWKND-26DEC19,rain_weekend,MIN,2026-12-19,yes,1,0.7438,0.4,0.36,0.327,0.0168,,,,2026-12-21T06:00:00Z,paper · far · no live order
+2026-12-16T03:54:13Z,,open,far,KXRAINWKND-26DEC19-TTN,KXRAINWKND-26DEC19,rain_weekend,TTN,2026-12-19,yes,1,0.7132,0.14,0.105,0.5648,0.0084,,,,2026-12-21T05:00:00Z,paper · far · no live order
+2026-12-16T03:54:13Z,,open,far,KXRAINWKND-26DEC19-EWR,KXRAINWKND-26DEC19,rain_weekend,EWR,2026-12-19,yes,1,0.7037,0.15,0.105,0.5448,0.0089,,,,2026-12-21T05:00:00Z,paper · far · no live order
+2026-12-16T03:54:13Z,,open,far,KXRAINWKND-26DEC19-NYC,KXRAINWKND-26DEC19,rain_weekend,NYC,2026-12-19,yes,1,0.7216,0.19,0.145,0.5208,0.0108,,,,2026-12-21T05:00:00Z,paper · far · no live order
