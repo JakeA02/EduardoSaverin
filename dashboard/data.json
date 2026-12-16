@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16 03:53 UTC",
+  "generated_at": "2026-12-16 05:41 UTC",
   "latest": {
     "week_ending": "2026-12-11",
     "predicted": -54.797009968462525,
     "predicted_wn3": -54.797009968462525,
-    "consensus": null,
+    "consensus": -43.0,
     "actual": null,
-    "source": null,
+    "source": "tradingeconomics",
     "model_version": "baseline-ols-v0.2-calibrated",
     "nwp_source": "cpc-ndfd",
-    "model_minus_consensus": null
+    "model_minus_consensus": -11.797009968462525
   },
   "next_week": {
     "week_ending": "2026-12-18",
@@ -217,9 +217,9 @@
       "week_ending": "2026-12-11",
       "predicted": -54.797009968462525,
       "predicted_wn3": -54.797009968462525,
-      "consensus": null,
+      "consensus": -43.0,
       "actual": null,
-      "source": null,
+      "source": "tradingeconomics",
       "model_version": "baseline-ols-v0.2-calibrated",
       "nwp_source": "cpc-ndfd"
     },
@@ -234,18 +234,23 @@
       "nwp_source": "weathernext3"
     }
   ],
-  "n_consensus_weeks": 18,
+  "n_consensus_weeks": 19,
   "n_predictions": 17,
   "paper": {
     "strategy": "surprise-qg-v0.1",
     "n_settled": 18,
-    "n_open": 0,
+    "n_open": 1,
     "n_skipped": 0,
     "cumulative_pnl_usd": 1887.5,
     "win_rate": 0.5,
     "reasoning_hit_rate": 0.5,
     "consecutive_losses": 0,
-    "latest_open": null,
+    "latest_open": {
+      "week_ending": "2026-12-11",
+      "side": "long",
+      "n_contracts": 1,
+      "predicted_surprise": -11.797009968462524
+    },
     "trades": [
       {
         "week_ending": "2026-08-07",
@@ -498,11 +503,25 @@
         "reasoning_ok": false,
         "note": "standard long 1 QG on -5.8 Bcf predicted surprise; reasoning failed (lucky P&L possible)",
         "source": "live"
+      },
+      {
+        "week_ending": "2026-12-11",
+        "status": "open",
+        "side": "long",
+        "n_contracts": 1,
+        "predicted_surprise": -11.797009968462524,
+        "actual_surprise": null,
+        "entry_price": null,
+        "exit_price": null,
+        "pnl_usd": null,
+        "reasoning_ok": null,
+        "note": "standard long 1 QG on -11.8 Bcf predicted surprise",
+        "source": "live"
       }
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-16 03:53 UTC",
+    "updated_at": "2026-12-16 05:41 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -517,18 +536,31 @@
       "week_ending": "2026-12-11",
       "entry_start": "2026-12-16T00:00:00-05:00",
       "release_at": "2026-12-17T10:30:00-05:00",
-      "in_window": false,
+      "in_window": true,
       "predicted": -54.797009968462525,
-      "consensus": null,
-      "side": "flat",
-      "n_contracts": 0,
-      "signed_qty": 0,
-      "reason": "before Wednesday entry window for 2026-12-11",
+      "consensus": -43.0,
+      "side": "long",
+      "n_contracts": 1,
+      "signed_qty": 1,
+      "reason": "standard long 1 QG on -11.8 Bcf predicted surprise",
       "standing_down": false
     },
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-16 05:41 UTC",
+        "week_ending": "2026-12-11",
+        "action": "skip",
+        "side": "yes",
+        "quantity": "1",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "no open KXNATGASW book on demo for a yes take"
+      },
       {
         "ts": "2026-12-16 03:53 UTC",
         "week_ending": "2026-12-11",
@@ -765,19 +797,6 @@
       },
       {
         "ts": "2026-12-05 11:00 UTC",
-        "week_ending": "2026-12-04",
-        "action": "skip",
-        "side": "flat",
-        "quantity": "0",
-        "ticker": "",
-        "event_ticker": "",
-        "order_id": "",
-        "status": "skip",
-        "dry_run": "false",
-        "note": "before Wednesday entry window for 2026-12-04"
-      },
-      {
-        "ts": "2026-12-04 22:08 UTC",
         "week_ending": "2026-12-04",
         "action": "skip",
         "side": "flat",
