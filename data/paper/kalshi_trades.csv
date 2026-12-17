@@ -1379,3 +1379,4 @@ opened_ts,settled_ts,status,strategy,ticker,event_ticker,kind,city,target_date,s
 2026-12-16T20:51:56Z,,open,near,KXRAIN-26DEC17-MIN,KXRAIN-26DEC17,rain,MIN,2026-12-17,yes,1,0.511,0.16,0.15,0.3416,0.0094,,,,2026-12-18T09:00:00Z,paper · near · no live order
 2026-12-16T20:51:56Z,,open,near,KXHIGHNY-26DEC17-B43.5,KXHIGHNY-26DEC17,high,NYC,2026-12-17,no,1,0.3335,0.32,0.685,0.3313,0.0152,,,,2026-12-18T09:00:00Z,paper · near · no live order
 2026-12-16T20:51:56Z,,open,near,KXRAIN-26DEC17-NOLA,KXRAIN-26DEC17,rain,NOLA,2026-12-17,yes,1,0.3972,0.07,0.065,0.3227,0.0046,,,,2026-12-18T09:00:00Z,paper · near · no live order
+2026-12-17T08:49:24Z,,open,far,KXRAINWKND-26DEC19-HOU,KXRAINWKND-26DEC19,rain_weekend,HOU,2026-12-19,yes,1,0.9708,0.87,0.55,0.0929,0.0079,,,,2026-12-21T06:00:00Z,paper · far · no live order
