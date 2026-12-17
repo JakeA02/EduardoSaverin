@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17 19:26 UTC",
+  "generated_at": "2026-12-17 23:46 UTC",
   "latest": {
     "week_ending": "2026-12-18",
     "predicted": -81.76769999976246,
@@ -13,8 +13,8 @@
   },
   "next_week": {
     "week_ending": "2026-12-25",
-    "predicted": -76.6395326100675,
-    "predicted_wn3": -76.6395326100675,
+    "predicted": -73.6718452571738,
+    "predicted_wn3": -73.6718452571738,
     "consensus": null,
     "actual": null,
     "source": null,
@@ -235,8 +235,8 @@
     },
     {
       "week_ending": "2026-12-25",
-      "predicted": -76.6395326100675,
-      "predicted_wn3": -76.6395326100675,
+      "predicted": -73.6718452571738,
+      "predicted_wn3": -73.6718452571738,
       "consensus": null,
       "actual": null,
       "source": null,
@@ -526,7 +526,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-17 19:26 UTC",
+    "updated_at": "2026-12-17 23:46 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -553,6 +553,19 @@
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-17 23:46 UTC",
+        "week_ending": "2026-12-18",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-18"
+      },
       {
         "ts": "2026-12-17 19:26 UTC",
         "week_ending": "2026-12-18",
@@ -799,28 +812,15 @@
         "status": "skip",
         "dry_run": "false",
         "note": "before Wednesday entry window for 2026-12-04"
-      },
-      {
-        "ts": "2026-12-08 20:42 UTC",
-        "week_ending": "2026-12-04",
-        "action": "skip",
-        "side": "flat",
-        "quantity": "0",
-        "ticker": "",
-        "event_ticker": "",
-        "order_id": "",
-        "status": "skip",
-        "dry_run": "false",
-        "note": "before Wednesday entry window for 2026-12-04"
       }
     ],
     "market": {
-      "ticker": "KXNATGASW-26DEC1817-T3.999",
+      "ticker": "KXNATGASW-26DEC1817-T3.199",
       "event_ticker": "KXNATGASW-26DEC1817",
-      "title": "Will the natural gas close price be above 3.999 USD/MMBtu on December 18, 2026 at 5:00 PM EST?",
+      "title": "Will the natural gas close price be above 3.199 USD/MMBtu on December 18, 2026 at 5:00 PM EST?",
       "yes_bid": null,
-      "yes_ask": null,
-      "floor_strike": 3.999
+      "yes_ask": 35,
+      "floor_strike": 3.199
     }
   }
 }
