@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 14:29 UTC",
+  "updated_at": "2026-12-19 18:43 UTC",
   "broker": "kalshi",
   "venue": "kalshi-demo",
   "is_demo": true,
@@ -26,6 +26,19 @@
   "position": null,
   "working_orders": [],
   "recent_orders": [
+    {
+      "ts": "2026-12-19 18:43 UTC",
+      "week_ending": "2026-12-18",
+      "action": "skip",
+      "side": "flat",
+      "quantity": "0",
+      "ticker": "",
+      "event_ticker": "",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "false",
+      "note": "before Wednesday entry window for 2026-12-18"
+    },
     {
       "ts": "2026-12-19 14:29 UTC",
       "week_ending": "2026-12-18",
@@ -268,19 +281,6 @@
       "quantity": "0",
       "ticker": "",
       "event_ticker": "",
-      "order_id": "",
-      "status": "skip",
-      "dry_run": "false",
-      "note": "before Wednesday entry window for 2026-12-11"
-    },
-    {
-      "ts": "2026-12-11 07:22 UTC",
-      "week_ending": "2026-12-11",
-      "action": "skip",
-      "side": "flat",
-      "quantity": "0",
-      "ticker": "KXNATGASW-26DEC1117-T3.499",
-      "event_ticker": "KXNATGASW-26DEC1117",
       "order_id": "",
       "status": "skip",
       "dry_run": "false",
