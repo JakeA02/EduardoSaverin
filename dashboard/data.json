@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-19 23:17 UTC",
+  "generated_at": "2026-12-20 08:34 UTC",
   "latest": {
     "week_ending": "2026-12-18",
-    "predicted": -81.76769999976246,
-    "predicted_wn3": -81.76769999976246,
+    "predicted": -107.17727847059888,
+    "predicted_wn3": -107.17727847059888,
     "consensus": null,
     "actual": null,
     "source": null,
     "model_version": "baseline-ols-v0.2-calibrated",
-    "nwp_source": "weathernext3",
+    "nwp_source": "cpc-ndfd",
     "model_minus_consensus": null
   },
   "next_week": {
@@ -225,13 +225,13 @@
     },
     {
       "week_ending": "2026-12-18",
-      "predicted": -81.76769999976246,
-      "predicted_wn3": -81.76769999976246,
+      "predicted": -107.17727847059888,
+      "predicted_wn3": -107.17727847059888,
       "consensus": null,
       "actual": null,
       "source": null,
       "model_version": "baseline-ols-v0.2-calibrated",
-      "nwp_source": "weathernext3"
+      "nwp_source": "cpc-ndfd"
     },
     {
       "week_ending": "2026-12-25",
@@ -526,7 +526,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-19 23:17 UTC",
+    "updated_at": "2026-12-20 08:34 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -542,7 +542,7 @@
       "entry_start": "2026-12-23T00:00:00-05:00",
       "release_at": "2026-12-24T10:30:00-05:00",
       "in_window": false,
-      "predicted": -81.76769999976246,
+      "predicted": -107.17727847059888,
       "consensus": null,
       "side": "flat",
       "n_contracts": 0,
@@ -553,6 +553,19 @@
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-20 08:34 UTC",
+        "week_ending": "2026-12-18",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-18"
+      },
       {
         "ts": "2026-12-19 23:17 UTC",
         "week_ending": "2026-12-18",
@@ -789,19 +802,6 @@
       },
       {
         "ts": "2026-12-13 08:50 UTC",
-        "week_ending": "2026-12-11",
-        "action": "skip",
-        "side": "flat",
-        "quantity": "0",
-        "ticker": "",
-        "event_ticker": "",
-        "order_id": "",
-        "status": "skip",
-        "dry_run": "false",
-        "note": "before Wednesday entry window for 2026-12-11"
-      },
-      {
-        "ts": "2026-12-12 17:10 UTC",
         "week_ending": "2026-12-11",
         "action": "skip",
         "side": "flat",
