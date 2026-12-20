@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 18:43 UTC",
+  "updated_at": "2026-12-20 23:47 UTC",
   "broker": "kalshi",
   "venue": "kalshi-demo",
   "is_demo": true,
@@ -15,7 +15,7 @@
     "entry_start": "2026-12-23T00:00:00-05:00",
     "release_at": "2026-12-24T10:30:00-05:00",
     "in_window": false,
-    "predicted": -107.17727847059894,
+    "predicted": -107.17727847059888,
     "consensus": null,
     "side": "flat",
     "n_contracts": 0,
@@ -26,6 +26,19 @@
   "position": null,
   "working_orders": [],
   "recent_orders": [
+    {
+      "ts": "2026-12-20 23:47 UTC",
+      "week_ending": "2026-12-18",
+      "action": "skip",
+      "side": "flat",
+      "quantity": "0",
+      "ticker": "",
+      "event_ticker": "",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "false",
+      "note": "before Wednesday entry window for 2026-12-18"
+    },
     {
       "ts": "2026-12-20 18:43 UTC",
       "week_ending": "2026-12-18",
@@ -262,19 +275,6 @@
     },
     {
       "ts": "2026-12-15 05:28 UTC",
-      "week_ending": "2026-12-11",
-      "action": "skip",
-      "side": "flat",
-      "quantity": "0",
-      "ticker": "",
-      "event_ticker": "",
-      "order_id": "",
-      "status": "skip",
-      "dry_run": "false",
-      "note": "before Wednesday entry window for 2026-12-11"
-    },
-    {
-      "ts": "2026-12-14 05:14 UTC",
       "week_ending": "2026-12-11",
       "action": "skip",
       "side": "flat",
