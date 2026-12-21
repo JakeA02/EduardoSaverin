@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 09:23 UTC",
+  "updated_at": "2026-12-21 22:13 UTC",
   "broker": "kalshi",
   "venue": "kalshi-demo",
   "is_demo": true,
@@ -26,6 +26,19 @@
   "position": null,
   "working_orders": [],
   "recent_orders": [
+    {
+      "ts": "2026-12-21 22:13 UTC",
+      "week_ending": "2026-12-18",
+      "action": "skip",
+      "side": "flat",
+      "quantity": "0",
+      "ticker": "",
+      "event_ticker": "",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "false",
+      "note": "before Wednesday entry window for 2026-12-18"
+    },
     {
       "ts": "2026-12-21 09:23 UTC",
       "week_ending": "2026-12-18",
@@ -272,19 +285,6 @@
       "status": "skip",
       "dry_run": "false",
       "note": "no open KXNATGASW book on demo for a yes take"
-    },
-    {
-      "ts": "2026-12-16 03:53 UTC",
-      "week_ending": "2026-12-11",
-      "action": "skip",
-      "side": "flat",
-      "quantity": "0",
-      "ticker": "",
-      "event_ticker": "",
-      "order_id": "",
-      "status": "skip",
-      "dry_run": "false",
-      "note": "before Wednesday entry window for 2026-12-11"
     }
   ],
   "market": {
