@@ -44,3 +44,4 @@ ts,week_ending,action,side,quantity,ticker,event_ticker,order_id,status,dry_run,
 2026-12-21 22:13 UTC,2026-12-18,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-18
 2026-12-22 09:22 UTC,2026-12-18,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-18
 2026-12-22 18:44 UTC,2026-12-18,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-18
+2026-12-22 20:30 UTC,2026-12-18,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-18
