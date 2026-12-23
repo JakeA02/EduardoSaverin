@@ -48,3 +48,4 @@ ts,week_ending,action,side,quantity,ticker,event_ticker,order_id,status,dry_run,
 2026-12-23 00:42 UTC,2026-12-18,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-18
 2026-12-23 09:00 UTC,2026-12-18,skip,flat,0,,,,skip,false,need model prediction and consensus before sizing
 2026-12-23 18:40 UTC,2026-12-18,skip,yes,1,,,,skip,false,no open KXNATGASW book on demo for a yes take
+2026-12-23 20:05 UTC,2026-12-18,skip,yes,1,,,,skip,false,no open KXNATGASW book on demo for a yes take

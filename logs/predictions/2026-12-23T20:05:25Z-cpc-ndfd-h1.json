@@ -1,0 +1,15 @@
+{
+  "ts_utc": "2026-12-23T20:05:25Z",
+  "target_week_ending": "2026-12-18",
+  "model_version": "baseline-ols-v0.2-calibrated",
+  "nwp_cycle": "2026-12-23",
+  "nwp_source": "cpc-ndfd",
+  "horizon_weeks": 1,
+  "predicted_change_bcf": -107.17632147351347,
+  "prediction_interval_90": [
+    -138.72947033984505,
+    -75.77290568473487
+  ],
+  "consensus_median": null,
+  "actual": null
+}
