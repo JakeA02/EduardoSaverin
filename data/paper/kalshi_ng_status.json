@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 09:00 UTC",
+  "updated_at": "2026-12-23 18:40 UTC",
   "broker": "kalshi",
   "venue": "kalshi-demo",
   "is_demo": true,
@@ -15,17 +15,30 @@
     "entry_start": "2026-12-23T00:00:00-05:00",
     "release_at": "2026-12-24T10:30:00-05:00",
     "in_window": true,
-    "predicted": -107.17727847059888,
-    "consensus": null,
-    "side": "flat",
-    "n_contracts": 0,
-    "signed_qty": 0,
-    "reason": "need model prediction and consensus before sizing",
+    "predicted": -107.17632147351347,
+    "consensus": -102.0,
+    "side": "long",
+    "n_contracts": 1,
+    "signed_qty": 1,
+    "reason": "standard long 1 QG on -5.2 Bcf predicted surprise",
     "standing_down": false
   },
   "position": null,
   "working_orders": [],
   "recent_orders": [
+    {
+      "ts": "2026-12-23 18:40 UTC",
+      "week_ending": "2026-12-18",
+      "action": "skip",
+      "side": "yes",
+      "quantity": "1",
+      "ticker": "",
+      "event_ticker": "",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "false",
+      "note": "no open KXNATGASW book on demo for a yes take"
+    },
     {
       "ts": "2026-12-23 09:00 UTC",
       "week_ending": "2026-12-18",
@@ -262,19 +275,6 @@
     },
     {
       "ts": "2026-12-17 19:26 UTC",
-      "week_ending": "2026-12-18",
-      "action": "skip",
-      "side": "flat",
-      "quantity": "0",
-      "ticker": "",
-      "event_ticker": "",
-      "order_id": "",
-      "status": "skip",
-      "dry_run": "false",
-      "note": "before Wednesday entry window for 2026-12-18"
-    },
-    {
-      "ts": "2026-12-17 19:12 UTC",
       "week_ending": "2026-12-18",
       "action": "skip",
       "side": "flat",
