@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 00:39 UTC",
+  "generated_at": "2026-12-24 09:08 UTC",
   "latest": {
     "week_ending": "2026-12-18",
     "predicted": -107.17632147351347,
@@ -545,7 +545,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-24 00:39 UTC",
+    "updated_at": "2026-12-24 09:08 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -553,8 +553,8 @@
     "series": "KXNATGASW",
     "ws_url": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "error": null,
-    "cash": 1009.9542,
-    "balance_dollars": 1009.9542,
+    "cash": 1009.3177,
+    "balance_dollars": 1009.3177,
     "account_name": "Kalshi demo",
     "intended": {
       "week_ending": "2026-12-18",
@@ -569,9 +569,29 @@
       "reason": "standard long 1 QG on -5.2 Bcf predicted surprise",
       "standing_down": false
     },
-    "position": null,
+    "position": {
+      "event_ticker": "KXNATGASW-26DEC2417",
+      "ticker": "KXNATGASW-26DEC2417-T3.099",
+      "side": "yes",
+      "yes_count": 1.0,
+      "no_count": 0.0,
+      "n_contracts": 1.0
+    },
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-24 09:08 UTC",
+        "week_ending": "2026-12-18",
+        "action": "buy",
+        "side": "yes",
+        "quantity": "1",
+        "ticker": "KXNATGASW-26DEC2417-T3.099",
+        "event_ticker": "KXNATGASW-26DEC2417",
+        "order_id": "01a2a74f-68e8-75e3-b172-2f4181e0189d",
+        "status": "submitted",
+        "dry_run": "false",
+        "note": "Create Order V2 yes 1 KXNATGASW-26DEC2417-T3.099 @ 62\u00a2 fill=1.00 remain=0.00"
+      },
       {
         "ts": "2026-12-24 00:39 UTC",
         "week_ending": "2026-12-18",
@@ -818,28 +838,15 @@
         "status": "skip",
         "dry_run": "false",
         "note": "before Wednesday entry window for 2026-12-18"
-      },
-      {
-        "ts": "2026-12-18 08:37 UTC",
-        "week_ending": "2026-12-18",
-        "action": "skip",
-        "side": "flat",
-        "quantity": "0",
-        "ticker": "",
-        "event_ticker": "",
-        "order_id": "",
-        "status": "skip",
-        "dry_run": "false",
-        "note": "before Wednesday entry window for 2026-12-18"
       }
     ],
     "market": {
-      "ticker": "KXNATGASW-26DEC2417-T2.999",
+      "ticker": "KXNATGASW-26DEC2417-T3.099",
       "event_ticker": "KXNATGASW-26DEC2417",
-      "title": "Will the natural gas close price be above 2.999 USD/MMBtu on December 24, 2026 at 5:00 PM EST?",
-      "yes_bid": null,
-      "yes_ask": null,
-      "floor_strike": 2.999
+      "title": "Will the natural gas close price be above 3.099 USD/MMBtu on December 24, 2026 at 5:00 PM EST?",
+      "yes_bid": 31,
+      "yes_ask": 62,
+      "floor_strike": 3.099
     }
   }
 }
