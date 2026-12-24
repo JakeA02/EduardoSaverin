@@ -52,3 +52,4 @@ ts,week_ending,action,side,quantity,ticker,event_ticker,order_id,status,dry_run,
 2026-12-24 00:39 UTC,2026-12-18,skip,yes,1,,,,skip,false,no open KXNATGASW book on demo for a yes take
 2026-12-24 09:08 UTC,2026-12-18,buy,yes,1,KXNATGASW-26DEC2417-T3.099,KXNATGASW-26DEC2417,01a2a74f-68e8-75e3-b172-2f4181e0189d,submitted,false,Create Order V2 yes 1 KXNATGASW-26DEC2417-T3.099 @ 62¢ fill=1.00 remain=0.00
 2026-12-24 20:08 UTC,2026-12-25,skip,flat,0,KXNATGASW-26DEC2417-T3.099,KXNATGASW-26DEC2417,,skip,false,before Wednesday entry window for 2026-12-25
+2026-12-24 20:21 UTC,2026-12-25,skip,flat,0,KXNATGASW-26DEC2417-T3.099,KXNATGASW-26DEC2417,,skip,false,before Wednesday entry window for 2026-12-25
