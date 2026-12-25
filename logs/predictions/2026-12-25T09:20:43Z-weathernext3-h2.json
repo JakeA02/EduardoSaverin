@@ -1,0 +1,15 @@
+{
+  "ts_utc": "2026-12-25T09:20:43Z",
+  "target_week_ending": "2027-01-01",
+  "model_version": "baseline-ols-v0.2-calibrated",
+  "nwp_cycle": "2026-12-25",
+  "nwp_source": "weathernext3",
+  "horizon_weeks": 2,
+  "predicted_change_bcf": -81.15950339839057,
+  "prediction_interval_90": [
+    -112.71265226472212,
+    -49.756087609611896
+  ],
+  "consensus_median": null,
+  "actual": null
+}

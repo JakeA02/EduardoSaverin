@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 00:32 UTC",
+  "updated_at": "2026-12-25 09:21 UTC",
   "broker": "kalshi",
   "venue": "kalshi-demo",
   "is_demo": true,
@@ -26,6 +26,19 @@
   "position": null,
   "working_orders": [],
   "recent_orders": [
+    {
+      "ts": "2026-12-25 09:21 UTC",
+      "week_ending": "2026-12-25",
+      "action": "skip",
+      "side": "flat",
+      "quantity": "0",
+      "ticker": "",
+      "event_ticker": "",
+      "order_id": "",
+      "status": "skip",
+      "dry_run": "false",
+      "note": "before Wednesday entry window for 2026-12-25"
+    },
     {
       "ts": "2026-12-25 00:32 UTC",
       "week_ending": "2026-12-25",
@@ -272,20 +285,14 @@
       "status": "skip",
       "dry_run": "false",
       "note": "before Wednesday entry window for 2026-12-18"
-    },
-    {
-      "ts": "2026-12-19 14:29 UTC",
-      "week_ending": "2026-12-18",
-      "action": "skip",
-      "side": "flat",
-      "quantity": "0",
-      "ticker": "",
-      "event_ticker": "",
-      "order_id": "",
-      "status": "skip",
-      "dry_run": "false",
-      "note": "before Wednesday entry window for 2026-12-18"
     }
   ],
-  "market": null
+  "market": {
+    "ticker": "KXNATGASW-26DEC3117-T2.999",
+    "event_ticker": "KXNATGASW-26DEC3117",
+    "title": "Will the natural gas close price be above 2.999 USD/MMBtu on December 31, 2026 at 5:00 PM EST?",
+    "yes_bid": null,
+    "yes_ask": null,
+    "floor_strike": 2.999
+  }
 }
