@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 09:21 UTC",
+  "generated_at": "2026-12-25 20:01 UTC",
   "latest": {
     "week_ending": "2026-12-25",
     "predicted": -72.17221365714644,
@@ -13,8 +13,8 @@
   },
   "next_week": {
     "week_ending": "2027-01-01",
-    "predicted": -81.15950339839057,
-    "predicted_wn3": -81.15950339839057,
+    "predicted": -83.10402940516627,
+    "predicted_wn3": -83.10402940516627,
     "consensus": null,
     "actual": null,
     "source": null,
@@ -245,8 +245,8 @@
     },
     {
       "week_ending": "2027-01-01",
-      "predicted": -81.15950339839057,
-      "predicted_wn3": -81.15950339839057,
+      "predicted": -83.10402940516627,
+      "predicted_wn3": -83.10402940516627,
       "consensus": null,
       "actual": null,
       "source": null,
@@ -550,7 +550,7 @@
     ]
   },
   "kalshi_ng": {
-    "updated_at": "2026-12-25 09:21 UTC",
+    "updated_at": "2026-12-25 20:01 UTC",
     "broker": "kalshi",
     "venue": "kalshi-demo",
     "is_demo": true,
@@ -577,6 +577,19 @@
     "position": null,
     "working_orders": [],
     "recent_orders": [
+      {
+        "ts": "2026-12-25 20:01 UTC",
+        "week_ending": "2026-12-25",
+        "action": "skip",
+        "side": "flat",
+        "quantity": "0",
+        "ticker": "",
+        "event_ticker": "",
+        "order_id": "",
+        "status": "skip",
+        "dry_run": "false",
+        "note": "before Wednesday entry window for 2026-12-25"
+      },
       {
         "ts": "2026-12-25 09:21 UTC",
         "week_ending": "2026-12-25",
@@ -813,19 +826,6 @@
       },
       {
         "ts": "2026-12-19 23:17 UTC",
-        "week_ending": "2026-12-18",
-        "action": "skip",
-        "side": "flat",
-        "quantity": "0",
-        "ticker": "",
-        "event_ticker": "",
-        "order_id": "",
-        "status": "skip",
-        "dry_run": "false",
-        "note": "before Wednesday entry window for 2026-12-18"
-      },
-      {
-        "ts": "2026-12-19 18:43 UTC",
         "week_ending": "2026-12-18",
         "action": "skip",
         "side": "flat",

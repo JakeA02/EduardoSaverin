@@ -55,3 +55,4 @@ ts,week_ending,action,side,quantity,ticker,event_ticker,order_id,status,dry_run,
 2026-12-24 20:21 UTC,2026-12-25,skip,flat,0,KXNATGASW-26DEC2417-T3.099,KXNATGASW-26DEC2417,,skip,false,before Wednesday entry window for 2026-12-25
 2026-12-25 00:32 UTC,2026-12-25,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-25
 2026-12-25 09:21 UTC,2026-12-25,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-25
+2026-12-25 20:01 UTC,2026-12-25,skip,flat,0,,,,skip,false,before Wednesday entry window for 2026-12-25
